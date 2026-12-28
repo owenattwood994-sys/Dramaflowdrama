@@ -226,3 +226,23 @@ def get_job(job_id: str):
         )
 
     return jobs[job_id]
+    @app.get("/api/capabilities")
+def get_capabilities():
+    return {
+        "engine": "DRAMAFLOW AI",
+        "version": "0.3.0",
+        "features": {
+            "story_generation": True,
+            "character_generation": True,
+            "image_generation": False,
+            "video_generation": False,
+            "voice_generation": False
+        },
+        "providers": {
+            "language_model": "Ollama",
+            "image": "ComfyUI (planned)",
+            "video": "Local video models (planned)",
+            "voice": "Local TTS (planned)"
+        },
+        "message": "Local AI engine configuration ready."
+    }
