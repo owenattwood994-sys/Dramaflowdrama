@@ -292,3 +292,36 @@ Make the character memorable and original.
         "model": OLLAMA_MODEL,
         "character": result
     }
+    character_memory = {}
+
+
+@app.post("/api/characters/save")
+def save_character(character: dict):
+    character_id = str(uuid4())
+
+    character_memory[character_id] = {
+        "id": character_id,
+        "details": character,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+
+    return {
+        "status": "saved",
+        "character": character_memory[character_id]
+    }
+
+
+@app.get("/api/characters")
+def list_characters():
+    return list(character_memory.values())
+
+
+@app.get("/api/characters/{character_id}")
+def get_character(character_id: str):
+    if character_id not in character_memory:
+        raise HTTPException(
+            status_code=404,
+            detail="Character not found"
+        )
+
+    return character_memory[character_id]
