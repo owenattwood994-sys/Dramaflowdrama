@@ -3,6 +3,7 @@ import json
 import os
 import urllib.request
 import urllib.error
+import sqlite3
 
 from datetime import datetime, timezone
 from enum import Enum
@@ -325,3 +326,4 @@ def get_character(character_id: str):
         )
 
     return character_memory[character_id]
+    
