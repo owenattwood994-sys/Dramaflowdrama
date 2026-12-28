@@ -246,3 +246,49 @@ def get_capabilities():
         },
         "message": "Local AI engine configuration ready."
     }
+    class CharacterRequest(BaseModel):
+    story_idea: str = Field(min_length=12, max_length=5000)
+    character_role: str = "Main character"
+    visual_style: str = "Realistic cinematic"
+
+
+@app.post("/api/generate/character")
+def generate_character(request: CharacterRequest):
+
+    prompt = f"""
+You are DRAMAFLOW AI's professional character designer.
+
+Create a detailed original character for this drama.
+
+STORY:
+{request.story_idea}
+
+CHARACTER ROLE:
+{request.character_role}
+
+VISUAL STYLE:
+{request.visual_style}
+
+Include:
+1. Full name and age.
+2. Physical appearance and facial features.
+3. Hair, clothing and distinguishing details.
+4. Personality and behaviour.
+5. Backstory and motivations.
+6. Strengths and weaknesses.
+7. Relationships.
+8. Voice and speaking style.
+9. A detailed image-generation prompt.
+10. Character continuity notes to keep their appearance
+    identical across future scenes and episodes.
+
+Make the character memorable and original.
+"""
+
+    result = ask_ollama(prompt)
+
+    return {
+        "status": "completed",
+        "model": OLLAMA_MODEL,
+        "character": result
+    }
